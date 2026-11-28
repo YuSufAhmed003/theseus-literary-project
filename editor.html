@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محرر البيانات | Plutarch – Life of Theseus</title>
+<meta name="description" content="محرر قاعدة المفردات: إضافة وتعديل وحذف واستيراد وتصدير JSON">
+<meta name="theme-color" content="#12284c">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="index.html"><img src="assets/icons/favicon.svg" alt=""><span>حياة ثيسيوس<small>Plutarch</small></span></a>
+<button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">القائمة ☰</button>
+<nav id="site-nav" aria-label="التنقل الرئيسي"><ul><li><a href="index.html">الرئيسية</a></li><li><a href="video.html">الفيديو</a></li><li><a href="text.html">النص التفاعلي</a></li><li><a href="vocabulary.html">المفردات</a></li><li><a href="author.html">المؤلف</a></li><li><a href="context.html">العصر والبيئة</a></li><li><a href="characters.html">الشخصيات</a></li><li><a href="events.html">الأحداث</a></li><li><a href="background.html">الخلفية</a></li><li><a href="references.html">المراجع</a></li><li><a href="editor.html" aria-current="page">المحرر</a></li></ul></nav>
+</div></header>
+<main><div class="wrap"><h1 class="page-title">محرر البيانات</h1><p class="page-sub">Data Editor</p><div class="notice"><b>تنبيه مهم:</b> GitHub Pages موقع ثابت ولا يسمح بالكتابة من المتصفح. تعديلاتك هنا تُحفظ <b>في متصفحك أنت فقط</b> (LocalStorage) ولا تظهر للزوار الآخرين تلقائيًا.
+لنشرها: اضغط «تصدير JSON» ثم استبدل الملف <code>data/vocabulary.json</code> في مستودع GitHub وارفع التغيير (انظر README.md). لا تضع أي مفاتيح أو بيانات سرية في الموقع.</div>
+<div id="ed-root"><div class="row"><button class="btn sm dark" id="btn-new" type="button">+ كلمة جديدة</button><button class="btn sm" id="btn-export" type="button">تصدير JSON</button>
+<button class="btn sm" id="btn-backup" type="button">نسخة احتياطية</button><button class="btn sm dark" id="btn-import" type="button">استيراد JSON</button>
+<button class="btn sm danger" id="btn-reset" type="button">إلغاء المسودة المحلية</button><input type="file" id="file" accept="application/json,.json" hidden></div>
+<p>الحالة: <span id="draft-state"></span> · عدد السجلات: <b id="cnt">…</b></p>
+<div class="ed-grid"><div><input type="search" id="q" placeholder="بحث داخل البيانات…" aria-label="بحث"><div class="ed-list" id="list" style="margin-top:8px"></div></div>
+<div id="f-box" class="card" style="display:none"><h3 id="f-title"></h3><p class="hint">المعرّف: <span id="f-id" class="latin"></span></p><div class="form-grid"><div ><label for="f-word">Greek Word (الكلمة اليونانية)</label><input type="text" id="f-word" lang="grc"></div><div ><label for="f-lemma">Lemma (الأصل)</label><input type="text" id="f-lemma" lang="grc"></div><div class="full"><label for="f-translation">المعنى بالعربية</label><input type="text" id="f-translation" ></div><div ><label for="f-partOfSpeech">Part of Speech</label><input type="text" id="f-partOfSpeech" ></div><div class="full"><label for="f-morphology">Morphology (التحليل كما في الملف)</label><input type="text" id="f-morphology" ></div><div ><label for="f-case">Case</label><input type="text" id="f-case" ></div><div ><label for="f-number">Number</label><input type="text" id="f-number" ></div><div ><label for="f-gender">Gender</label><input type="text" id="f-gender" ></div><div ><label for="f-declension">Declension</label><input type="text" id="f-declension" ></div><div ><label for="f-tense">Tense</label><input type="text" id="f-tense" ></div><div ><label for="f-voice">Voice</label><input type="text" id="f-voice" ></div><div ><label for="f-mood">Mood</label><input type="text" id="f-mood" ></div><div ><label for="f-person">Person</label><input type="text" id="f-person" ></div><div ><label for="f-governs">Governs (للحروف الجر)</label><input type="text" id="f-governs" ></div><div class="full"><label for="f-note">ملاحظة</label><textarea id="f-note" rows="2"></textarea></div></div>
+<div class="row"><button class="btn dark" id="f-save" type="button">حفظ (محليًا)</button><button class="btn danger" id="f-del" type="button">حذف السجل</button></div></div></div></div></div></main>
+<footer class="site-footer"><div class="wrap">مشروع تخرج في الأدب والحضارة اليونانية القديمة · النص الأصلي: <a href="https://www.greekmythology.com/sources/plutarch/life-of-theseus/24-25" target="_blank" rel="noopener">greekmythology.com</a> ·
+المادة العلمية من ملف المشروع (Word) · <a href="editor.html">محرر البيانات</a></div></footer>
+
+<script src="js/main.js"></script>
+<script src="js/editor.js"></script>
+</body></html>

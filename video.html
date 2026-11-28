@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قصة النص بالفيديو | Plutarch – Life of Theseus</title>
+<meta name="description" content="فيديو يشرح قصة النص">
+<meta name="theme-color" content="#12284c">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="index.html"><img src="assets/icons/favicon.svg" alt=""><span>حياة ثيسيوس<small>Plutarch</small></span></a>
+<button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">القائمة ☰</button>
+<nav id="site-nav" aria-label="التنقل الرئيسي"><ul><li><a href="index.html">الرئيسية</a></li><li><a href="video.html" aria-current="page">الفيديو</a></li><li><a href="text.html">النص التفاعلي</a></li><li><a href="vocabulary.html">المفردات</a></li><li><a href="author.html">المؤلف</a></li><li><a href="context.html">العصر والبيئة</a></li><li><a href="characters.html">الشخصيات</a></li><li><a href="events.html">الأحداث</a></li><li><a href="background.html">الخلفية</a></li><li><a href="references.html">المراجع</a></li><li><a href="editor.html">المحرر</a></li></ul></nav>
+</div></header>
+<main><div class="wrap"><h1 class="page-title">قصة النص بالفيديو</h1><p class="page-sub">Video Story</p><div class="grid" style="grid-template-columns:minmax(0,1fr)"><div class="video-box">
+<video id="v" controls playsinline preload="metadata" poster="assets/images/video-poster.jpg"><source src="assets/video/theseus-story.mp4" type="video/mp4">متصفحك لا يدعم تشغيل الفيديو. <a href="assets/video/theseus-story.mp4">حمّل الفيديو</a>.</video></div></div>
+<div class="card" style="margin-top:18px"><h2>عن الفيديو</h2>
+<p>فيديو أعدّه الطالب لشرح قصة النص: <span class="latin">Theseus Unites Attica and Founds the Athenian State</span> (<span class="latin">Plutarch, Life of Theseus 24.1–2</span>).</p>
+<div class="row"><label>سرعة التشغيل <select id="rate" style="width:auto"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label>
+<button class="btn sm dark" id="fs" type="button">ملء الشاشة ⛶</button><a class="btn sm" href="assets/video/theseus-story.mp4" download>تنزيل الفيديو</a></div>
+<p class="hint">الفيديو متوفر بجودة واحدة (576×1280 بكسل، مدته 3:23 دقيقة) مضغوطًا للنشر على الويب مع الحفاظ على وضوح الصوت. أزرار التحكم في التشغيل والصوت مدمجة في المشغل.</p></div>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{const v=document.getElementById('v');
+document.getElementById('rate').onchange=e=>v.playbackRate=+e.target.value;
+document.getElementById('fs').onclick=()=>{(v.requestFullscreen||v.webkitRequestFullscreen||v.webkitEnterFullscreen||function(){}).call(v);};});
+</script></div></main>
+<footer class="site-footer"><div class="wrap">مشروع تخرج في الأدب والحضارة اليونانية القديمة · النص الأصلي: <a href="https://www.greekmythology.com/sources/plutarch/life-of-theseus/24-25" target="_blank" rel="noopener">greekmythology.com</a> ·
+المادة العلمية من ملف المشروع (Word) · <a href="editor.html">محرر البيانات</a></div></footer>
+
+<script src="js/main.js"></script>
+
+</body></html>
